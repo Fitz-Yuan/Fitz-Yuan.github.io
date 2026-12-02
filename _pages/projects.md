@@ -38,9 +38,10 @@ nav_order: 3
 </style>
 
 <div class="proj-grid">
-  <div class="proj-card" data-link="https://fitz-yuan.github.io/Myodyssey/">
+  <div class="proj-card" data-video="https://fitz-yuan.github.io/Myodyssey/media/film_v12_1080p.mp4">
     <img src="{{ '/assets/img/myodyssey_poster.jpg' | relative_url }}" alt="Myodyssey" loading="lazy">
-    <div class="link-badge">Project page &#8599;</div>
+    <div class="play-badge"></div>
+    <a class="link-badge" href="https://fitz-yuan.github.io/Myodyssey/" target="_blank" rel="noopener">Project page &#8599;</a>
     <div class="proj-caption">Myodyssey: Muscle-Driven Motion Generalist · arXiv 2026</div>
   </div>
   <div class="proj-card" data-video="{{ '/assets/videos/uniexo.mp4' | relative_url }}">
@@ -92,9 +93,8 @@ nav_order: 3
       player.load();
     }
     document.querySelectorAll('.proj-card').forEach(function (card) {
-      card.addEventListener('click', function () {
-        var link = card.getAttribute('data-link');
-        if (link) { window.open(link, '_blank', 'noopener'); return; }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
         openVideo(card.getAttribute('data-video'));
       });
     });
