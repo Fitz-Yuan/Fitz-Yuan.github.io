@@ -13,7 +13,10 @@ nav_order: 3
 .proj-card { position: relative; cursor: pointer; border-radius: 10px; overflow: hidden; background: #000;
   box-shadow: 0 2px 10px rgba(0,0,0,.18); transition: transform .2s ease, box-shadow .2s ease; }
 .proj-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.30); }
-.proj-card video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.proj-card video, .proj-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.proj-card .link-badge { position: absolute; top: .6rem; right: .6rem; padding: .15rem .55rem; border-radius: 999px;
+  font-size: .75rem; color: #fff; background: rgba(0,0,0,.55); transition: background .2s ease; }
+.proj-card:hover .link-badge { background: var(--global-theme-color); }
 .proj-card .proj-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: .55rem .75rem;
   color: #fff; font-size: .9rem; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
 .proj-card .play-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
@@ -35,6 +38,11 @@ nav_order: 3
 </style>
 
 <div class="proj-grid">
+  <div class="proj-card" data-link="https://fitz-yuan.github.io/Myodyssey/">
+    <img src="{{ '/assets/img/myodyssey_poster.jpg' | relative_url }}" alt="Myodyssey" loading="lazy">
+    <div class="link-badge">Project page &#8599;</div>
+    <div class="proj-caption">Myodyssey: Muscle-Driven Motion Generalist · arXiv 2026</div>
+  </div>
   <div class="proj-card" data-video="{{ '/assets/videos/uniexo.mp4' | relative_url }}">
     <video src="{{ '/assets/videos/uniexo.mp4' | relative_url }}#t=2" muted preload="metadata" playsinline></video>
     <div class="play-badge"></div>
@@ -84,7 +92,11 @@ nav_order: 3
       player.load();
     }
     document.querySelectorAll('.proj-card').forEach(function (card) {
-      card.addEventListener('click', function () { openVideo(card.getAttribute('data-video')); });
+      card.addEventListener('click', function () {
+        var link = card.getAttribute('data-link');
+        if (link) { window.open(link, '_blank', 'noopener'); return; }
+        openVideo(card.getAttribute('data-video'));
+      });
     });
     closeBtn.addEventListener('click', closeVideo);
     lb.addEventListener('click', function (e) { if (e.target === lb) closeVideo(); });
